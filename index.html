@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aftab Memon · Proof of Work — CouncilExec</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Vertical Icon Rail -->
+    <aside class="left-rail" aria-label="Primary navigation">
+      <a href="https://councilexec.vercel.app" target="_blank" rel="noopener noreferrer" class="rail-brand" title="Open Live CouncilExec App">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3z"/>
+        </svg>
+      </a>
+
+      <nav class="rail-nav">
+        <button class="rail-btn active" data-view="overview" title="Overview & Live Demo" aria-label="Overview">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        </button>
+        <button class="rail-btn" data-view="hld" title="v1 HLD Graph (Live)" aria-label="v1 HLD Graph">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5L11 15.5M15.5 7.5L13 15.5M9 6h6"/></svg>
+        </button>
+        <button class="rail-btn" data-view="labs" title="6 Concept Labs & LLD" aria-label="Concept Labs">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
+        </button>
+        <button class="rail-btn" data-view="tradeoffs" title="Trade-offs & 10 ADRs" aria-label="Trade-offs & ADRs">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M4 9l8-6 8 6M4 15l8 6 8-6"/></svg>
+        </button>
+        <button class="rail-btn" data-view="v2" title="v2 Coming Soon: Adversarial Claim Court" aria-label="v2 Coming Soon">
+          <span class="rail-dot" aria-hidden="true"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M9.5 6.5L21 18v3h-3L6.5 9.5"/></svg>
+        </button>
+      </nav>
+
+      <div class="rail-bottom flex flex-col items-center gap-3">
+        <button id="themeToggle" class="theme-switch" title="Toggle Dark / Light Bento" aria-label="Toggle theme">
+          <span class="theme-switch-thumb"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-canvas px-4 sm:px-7 py-5 max-w-[1440px] w-full mx-auto">
+      <!-- Top Bar -->
+      <header class="bento-card px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="font-display font-bold text-base tracking-tight">Aftab Memon</span>
+          <span class="text-xs font-mono-code opacity-60">/ Proof of Work · CouncilExec</span>
+          <a href="https://councilexec.vercel.app" target="_blank" rel="noopener noreferrer"
+             class="chip font-mono-code" style="background:rgba(46,229,157,0.14);color:var(--emerald);border:1px solid rgba(46,229,157,0.32);text-decoration:none;">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+            v1 Live · councilexec.vercel.app ↗
+          </a>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5">
+          <button class="nav-pill active" data-view="overview">Overview</button>
+          <button class="nav-pill" data-view="hld">v1 HLD Graph</button>
+          <button class="nav-pill" data-view="labs">6 Concept Labs</button>
+          <button class="nav-pill" data-view="tradeoffs">Trade-offs & ADRs</button>
+          <button class="nav-pill v2-pill" data-view="v2">v2 Coming Soon</button>
+        </div>
+      </header>
+
+      <!-- =========================================================
+           VIEW 1: OVERVIEW (HERO + KPI + ACTUAL DEMO VIDEO + QUIZ)
+           ========================================================= -->
+      <section id="view-overview" class="view-panel active space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Cobalt Hero Spotlight -->
+          <div class="hero-cobalt lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between min-h-[300px]">
+            <svg class="absolute -right-8 -bottom-10 w-64 h-64 opacity-20 pointer-events-none" viewBox="0 0 200 200" fill="none">
+              <circle cx="115" cy="115" r="78" stroke="white" stroke-width="14"/>
+              <circle cx="115" cy="115" r="46" stroke="white" stroke-width="14"/>
+              <circle cx="115" cy="115" r="18" stroke="white" stroke-width="10"/>
+            </svg>
+
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center gap-2 mb-3.5">
+                <span class="chip font-mono-code" style="background:rgba(255,255,255,0.18);color:#ffffff;">AFTAB MEMON · PROOF OF WORK</span>
+                <span class="chip font-mono-code" style="background:rgba(46,229,157,0.22);color:#d7ffef;">v1 LIVE NOW</span>
+                <span class="chip font-mono-code" style="background:rgba(255,181,71,0.24);color:#ffefc9;">v2 COMING SOON</span>
+              </div>
+              <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[42px] leading-[1.06] max-w-2xl mb-2.5">
+                Aftab Memon’s Proof of Work
+              </h1>
+              <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-white/95 mb-3">
+                <span>Flagship Project: <strong>CouncilExec</strong></span>
+                <span class="opacity-50">·</span>
+                <a href="https://councilexec.vercel.app" target="_blank" rel="noopener noreferrer"
+                   class="font-mono-code text-xs sm:text-sm px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 no-underline transition">
+                  https://councilexec.vercel.app ↗
+                </a>
+              </div>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-blue-100/90 max-w-2xl">
+                Stress-test technical architecture with 3 competing AI models on a <strong>$0/month</strong> stack: Next.js 16 + native Node <code class="font-mono-code bg-white/15 px-1.5 py-0.5 rounded text-xs">crypto</code> GitHub OAuth on Vercel, FastAPI + LangGraph + <code class="font-mono-code bg-white/15 px-1.5 py-0.5 rounded text-xs">asyncio.Semaphore(3)</code> on Render 512MB, and Neon Postgres checkpoints.
+              </p>
+            </div>
+
+            <div class="relative z-10 flex flex-wrap items-center gap-3 mt-6">
+              <a href="https://councilexec.vercel.app" target="_blank" rel="noopener noreferrer"
+                 class="px-5 py-2.5 rounded-full bg-white text-[#0b2680] font-semibold text-sm hover:bg-blue-50 transition inline-flex items-center gap-2 no-underline shadow-lg">
+                <span>Open Live CouncilExec</span><span>↗</span>
+              </a>
+              <button id="btnScrollDemo" class="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/25 transition cursor-pointer">
+                ▶ Watch 91s Demo
+              </button>
+              <button data-jump="v2" class="px-4 py-2.5 rounded-full bg-[#09194d]/60 hover:bg-[#09194d]/80 text-blue-100 font-semibold text-sm border border-white/25 transition cursor-pointer">
+                v2 Coming Soon →
+              </button>
+            </div>
+          </div>
+
+          <!-- Production Snapshot & Links Bento Card -->
+          <div class="bento-card lg:col-span-4 p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="text-[11px] font-mono-code uppercase tracking-wider" style="color:var(--text-soft)">Shipped v1 Stack</div>
+                <div class="font-display font-bold text-xl mt-0.5">Live on Vercel + Render</div>
+              </div>
+              <span class="chip font-mono-code" style="background:rgba(37,88,245,0.16);color:var(--sky);border:1px solid rgba(96,184,255,0.3);">v1.0</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bento-sub p-3.5">
+                <div class="text-[10px] font-mono-code uppercase" style="color:var(--text-soft)">Infra Cost</div>
+                <div class="font-display font-bold text-xl mt-1">$0 / mo</div>
+              </div>
+              <div class="bento-sub p-3.5">
+                <div class="text-[10px] font-mono-code uppercase" style="color:var(--text-soft)">RAM Guard</div>
+                <div class="font-display font-bold text-xl mt-1">Sem(3)</div>
+              </div>
+              <div class="bento-sub p-3.5">
+                <div class="text-[10px] font-mono-code uppercase" style="color:var(--text-soft)">DB Tables</div>
+                <div class="font-display font-bold text-xl mt-1">6 Neon PG</div>
+              </div>
+              <div class="bento-sub p-3.5">
+                <div class="text-[10px] font-mono-code uppercase" style="color:var(--text-soft)">Citation Gate</div>
+                <div class="font-display font-bold text-xl mt-1">100% Verif.</div>
+              </div>
+            </div>
+
+            <!-- Reference PDF Callout -->
+            <div class="bento-sub p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[10px] font-mono-code uppercase" style="color:var(--violet)">Architecture Reference PDF</div>
+                <div class="text-xs font-semibold truncate">CouncilExec_v2_HLD_LLD_Architecture.pdf (13p)</div>
+              </div>
+              <button id="btnOpenPdfOverview" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold text-white cursor-pointer border-0" style="background:var(--cobalt);">
+                Open PDF ↗
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between text-xs pt-2 border-t" style="border-color:var(--border);color:var(--text-muted)">
+              <span>CI: 75/75 Backend + TS Build</span>
+              <div class="flex items-center gap-3 font-semibold">
+                <a href="https://councilexec.vercel.app" target="_blank" rel="noopener noreferrer" style="color:var(--emerald);text-decoration:none;">App ↗</a>
+                <a href="https://github.com/Aftabmemon20/councilexec" target="_blank" rel="noopener noreferrer" style="color:var(--sky);text-decoration:none;">GitHub ↗</a>
+                <a href="https://linkedin.com/in/aftab-memon001" target="_blank" rel="noopener noreferrer" style="color:var(--sky);text-decoration:none;">LinkedIn ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Actual 91s Demo Video + Electric Sky-Blue Stress-Test Quiz -->
+        <div id="demoSection" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Video Player Card -->
+          <div class="bento-card lg:col-span-8 p-5 sm:p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="chip font-mono-code" style="background:rgba(37,88,245,0.16);color:var(--sky);">91.3S REAL APP DEMO</span>
+                  <span class="text-xs font-mono-code" style="color:var(--text-soft)">1850×1028 · 30fps · v1 Live Walkthrough</span>
+                </div>
+                <h2 class="font-display font-bold text-lg mt-1">CouncilExec_Launch_Demo.mp4</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer text-white" style="background:var(--cobalt);">
+                  Load .mp4
+                  <input id="videoFileInput" type="file" accept="video/mp4,video/webm" class="hidden" />
+                </label>
+                <button id="btnEmbedUrl" class="px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer bento-sub" style="color:var(--text);">
+                  Embed URL
+                </button>
+              </div>
+            </div>
+
+            <!-- Video Container -->
+            <div class="relative rounded-2xl overflow-hidden border bg-[#060913]" style="border-color:var(--border);aspect-ratio:16/9;">
+              <video id="demoVideo" class="w-full h-full object-contain hidden" controls muted playsinline preload="metadata" poster="./demo-poster.jpg"></video>
+              <iframe id="demoIframe" class="w-full h-full hidden border-0" allowfullscreen></iframe>
+
+              <!-- Fallback / Poster Overlay (shown only when local .mp4 isn't reachable, e.g. sandboxed preview) -->
+              <div id="videoFallback" class="absolute inset-0 flex flex-col justify-between p-5 bg-cover bg-center" style="background-image:linear-gradient(180deg, rgba(6,9,19,0.58) 0%, rgba(6,9,19,0.88) 100%), url('./demo-poster.jpg');">
+                <div class="flex items-center justify-between">
+                  <span class="chip font-mono-code" style="background:rgba(9,13,27,0.82);color:#93c5fd;border:1px solid rgba(147,197,253,0.3);">
+                    <span id="fbChapterBadge">Chapter 01 / 04</span>
+                  </span>
+                  <span id="fbTimeBadge" class="text-xs font-mono-code text-blue-200/90 bg-black/50 px-2.5 py-1 rounded-full">00:00 – 00:08</span>
+                </div>
+                <div class="max-w-xl">
+                  <h3 id="fbTitle" class="font-display font-bold text-xl sm:text-2xl text-white">Prompt &amp; Free-Tier Constraints</h3>
+                  <p id="fbDesc" class="text-xs sm:text-sm text-blue-100/85 mt-1.5 leading-relaxed">
+                    Runs "$0 AI webhook processor with FastAPI, Render Free, and Neon Postgres" with 3 hard constraints, Web Grounding, and GitHub Gist enabled.
+                  </p>
+                  <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-mono-code text-blue-200/80">
+                    <span class="px-2.5 py-1 rounded-md bg-white/10">Deployed ZIP auto-plays ./CouncilExec_Launch_Demo.mp4</span>
+                    <span>or click <strong>Load .mp4</strong> above in preview</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Synced Chapter Buttons (Matching Exact Uploaded Video Timestamps) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="chapterGrid">
+              <button class="chapter-btn bento-sub p-3 text-left cursor-pointer" data-sec="0" data-idx="0">
+                <div class="text-[10px] font-mono-code" style="color:var(--sky)">00:00 · CH 01</div>
+                <div class="text-xs font-semibold mt-0.5">Prompt &amp; Constraints</div>
+              </button>
+              <button class="chapter-btn bento-sub p-3 text-left cursor-pointer" data-sec="8" data-idx="1">
+                <div class="text-[10px] font-mono-code" style="color:var(--sky)">00:08 · CH 02</div>
+                <div class="text-xs font-semibold mt-0.5">Blinded Critic + Search</div>
+              </button>
+              <button class="chapter-btn bento-sub p-3 text-left cursor-pointer" data-sec="19" data-idx="2">
+                <div class="text-[10px] font-mono-code" style="color:var(--sky)">00:19 · CH 03</div>
+                <div class="text-xs font-semibold mt-0.5">HITL Gate 1 &amp; Judge</div>
+              </button>
+              <button class="chapter-btn bento-sub p-3 text-left cursor-pointer" data-sec="42" data-idx="3">
+                <div class="text-[10px] font-mono-code" style="color:var(--sky)">00:42 · CH 04</div>
+                <div class="text-xs font-semibold mt-0.5">Blueprint, Audit &amp; Share</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Electric Sky-Blue Interactive Stress-Test Quiz (Direct Design Homage) -->
+          <div class="sky-card lg:col-span-4 p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold">Architecture Stress-Test</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/85 text-[#0b2680]">Interactive</span>
+                </div>
+                <span id="quizCounter" class="px-2.5 py-1 rounded-full text-[11px] font-mono-code font-semibold bg-white/80 text-[#0b2680]">1 of 4</span>
+              </div>
+              <h3 id="quizQuestion" class="font-display font-bold text-xl leading-snug mb-4"></h3>
+              <div id="quizOptions" class="space-y-2.5"></div>
+              <div id="quizFeedback" class="hidden mt-3 p-3 rounded-xl text-xs leading-relaxed bg-[#071226]/12 font-medium"></div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-[#071226]/15 text-xs font-semibold">
+              <span id="quizScore">Score: 0 / 4</span>
+              <button id="quizNext" class="px-3.5 py-1.5 rounded-full bg-[#071226] text-white cursor-pointer border-0">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Clear v1 Live vs v2 Coming Soon Separation Banner -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bento-card p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <span class="chip font-mono-code" style="background:rgba(46,229,157,0.14);color:var(--emerald);">LIVE NOW · v1.0</span>
+              <a href="https://councilexec.vercel.app" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold" style="color:var(--sky);text-decoration:none;">councilexec.vercel.app ↗</a>
+            </div>
+            <h3 class="font-display font-bold text-lg">Linear Multi-Provider Council + Verifiers</h3>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--text-muted)">
+              Ships the full production stack: <code class="font-mono-code">intent_router → architect_v1 → anon_critic → research_grounding → architect_rebuttal → HITL Gate 1 → neutral_judge → deterministic_verify → Gate 2 Gist</code> with 100% URL verification, Mermaid dark-fill sanitizer, and zero-token reload recovery.
+            </p>
+            <div class="flex gap-2">
+              <button data-jump="hld" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-white cursor-pointer border-0" style="background:var(--cobalt);">Inspect v1 HLD →</button>
+              <button data-jump="labs" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bento-sub cursor-pointer" style="color:var(--text);">Run 6 Labs →</button>
+            </div>
+          </div>
+
+          <div class="bento-card p-5 flex flex-col justify-between gap-3" style="border-color:rgba(157,123,255,0.35);">
+            <div class="flex items-center justify-between">
+              <span class="chip font-mono-code" style="background:rgba(255,181,71,0.16);color:var(--amber);">COMING SOON · v2.0</span>
+              <span class="text-xs font-mono-code" style="color:var(--violet)">85.7% Pushback · 75/75 Tests</span>
+            </div>
+            <h3 class="font-display font-bold text-lg">Adversarial Claim Court (Next Release)</h3>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--text-muted)">
+              Live dogfooding exposed v1's <strong>0.0% Pushback Rate</strong> (<code class="font-mono-code">4 ACC · 0 PUSH</code>). v2 replaces the polite linear pipeline with parallel Advocate A vs. Advocate B fighting over typed claims (<code class="font-mono-code">c1..c4</code> vs <code class="font-mono-code">c5..c8</code>), weaponized grounding, anti-sycophancy gating, and a 3rd-company Judge Ruling Table + Minority Report.
+            </p>
+            <div class="flex gap-2">
+              <button data-jump="v2" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-white cursor-pointer border-0" style="background:linear-gradient(135deg,#6d4aff,#2558f5);">Explore v2 Architecture →</button>
+              <button id="btnOpenPdfCard" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bento-sub cursor-pointer" style="color:var(--text);">13-Page PDF ↗</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 2: v1 FULL INTERACTIVE HLD GRAPH (LIVE PRODUCTION)
+           ========================================================= -->
+      <section id="view-hld" class="view-panel space-y-5">
+        <div class="bento-card p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="chip font-mono-code" style="background:rgba(46,229,157,0.14);color:var(--emerald);">LIVE v1 DEPLOYMENT TOPOLOGY</span>
+                <span class="text-xs font-mono-code" style="color:var(--text-soft)">Click any node to inspect LLD · Pick a flow trace</span>
+              </div>
+              <h2 class="font-display font-bold text-2xl mt-1">4-Zone Trust-Boundary HLD Architecture</h2>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5" id="flowModeBtns">
+              <button class="flow-mode-btn nav-pill active" data-flow="happy">Happy Path (v1)</button>
+              <button class="flow-mode-btn nav-pill" data-flow="sem">512MB Sem(3)</button>
+              <button class="flow-mode-btn nav-pill" data-flow="breaker">3-Tier Breakers</button>
+              <button class="flow-mode-btn nav-pill" data-flow="oauth">Native OAuth + BYOK</button>
+              <button class="flow-mode-btn nav-pill" data-flow="hitl">HITL + SSR Share</button>
+            </div>
+          </div>
+
+          <div id="flowCaption" class="bento-sub px-4 py-2.5 mb-4 text-xs sm:text-sm" style="color:var(--text-muted)"></div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <!-- Interactive 4-Zone SVG Architecture Graph -->
+            <div class="xl:col-span-8 rounded-2xl border p-3 overflow-x-auto bg-[#080c18]" style="border-color:var(--border);">
+              <svg id="hldSvg" viewBox="0 0 920 520" class="w-full min-w-[740px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#60b8ff"/>
+                  </marker>
+                  <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2ee59d"/>
+                  </marker>
+                  <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffb547"/>
+                  </marker>
+                </defs>
+
+                <!-- Zone 1: Vercel Edge -->
+                <rect x="14" y="14" width="212" height="492" rx="18" fill="#0d152a" stroke="#3b6ef6" stroke-opacity="0.45" stroke-dasharray="5 4"/>
+                <text x="28" y="38" fill="#7cb2ff" font-family="JetBrains Mono" font-size="10.5" font-weight="600">VERCEL · FRONTEND</text>
+
+                <!-- Zone 2: Render Free -->
+                <rect x="244" y="14" width="380" height="492" rx="18" fill="#0d152a" stroke="#60b8ff" stroke-opacity="0.45" stroke-dasharray="5 4"/>
+                <text x="258" y="38" fill="#60b8ff" font-family="JetBrains Mono" font-size="10.5" font-weight="600">RENDER FREE · FASTAPI DOCKER (512 MB · 1 WORKER)</text>
+
+                <!-- Zone 3: External & Data Plane -->
+                <rect x="642" y="14" width="264" height="492" rx="18" fill="#0d152a" stroke="#2ee59d" stroke-opacity="0.45" stroke-dasharray="5 4"/>
+                <text x="656" y="38" fill="#2ee59d" font-family="JetBrains Mono" font-size="10.5" font-weight="600">EXTERNAL &amp; DATA PLANE</text>
+
+                <!-- Edges -->
+                <path id="edge-studio-ingress" class="flow-path" d="M210 100 L262 100" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+                <path id="edge-oauth-ingress" class="flow-path" d="M210 220 C234 220, 234 115, 262 115" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowAmber)"/>
+                <path id="edge-ingress-graph" class="flow-path" d="M434 142 L434 176" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+                <path id="edge-graph-router" class="flow-path" d="M350 284 L350 318" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+                <path id="edge-graph-verify" class="flow-path" d="M518 284 L518 318" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+                <path id="edge-router-llms" class="flow-path" d="M428 364 C550 364, 590 232, 660 232" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowAmber)"/>
+                <path id="edge-graph-neon" class="flow-path" d="M608 214 C632 214, 632 108, 660 108" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+                <path id="edge-graph-tools" class="flow-path" d="M608 248 C634 248, 634 348, 660 348" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+                <path id="edge-verify-gist" class="flow-path" d="M608 366 C634 366, 634 452, 660 452" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+                <path id="edge-ssr-neon" class="flow-path" d="M120 420 L120 492 L774 492 L774 156" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 4" fill="none" marker-end="url(#arrowGreen)"/>
+
+                <!-- ZONE 1 NODES -->
+                <g class="svg-node selected" data-node="nextjs">
+                  <rect class="node-box" x="28" y="56" width="182" height="92" rx="12" fill="#131e38" stroke="#3b6ef6" stroke-width="1.5"/>
+                  <text x="40" y="79" fill="#ffffff" font-family="Space Grotesk" font-size="13" font-weight="700">Next.js 16 Studio (/)</text>
+                  <text x="40" y="98" fill="#9aa7c7" font-family="Inter" font-size="10.5">Floating Glass Dock · SSE UI</text>
+                  <text x="40" y="114" fill="#9aa7c7" font-family="Inter" font-size="10.5">TradeoffStepper · Mermaid v11</text>
+                  <text x="40" y="134" fill="#60b8ff" font-family="JetBrains Mono" font-size="9.5">councilexec.vercel.app</text>
+                </g>
+
+                <g class="svg-node" data-node="oauth">
+                  <rect class="node-box" x="28" y="172" width="182" height="96" rx="12" fill="#131e38" stroke="#3b6ef6" stroke-width="1.5"/>
+                  <text x="40" y="195" fill="#ffffff" font-family="Space Grotesk" font-size="13" font-weight="700">Native GitHub OAuth</text>
+                  <text x="40" y="214" fill="#9aa7c7" font-family="Inter" font-size="10.5">4 tiny routes (no next-auth)</text>
+                  <text x="40" y="230" fill="#9aa7c7" font-family="Inter" font-size="10.5">Node crypto HS256 JWT</text>
+                  <text x="40" y="250" fill="#ffb547" font-family="JetBrains Mono" font-size="9.5">ce_session HttpOnly cookie</text>
+                </g>
+
+                <g class="svg-node" data-node="ssr">
+                  <rect class="node-box" x="28" y="294" width="182" height="124" rx="12" fill="#131e38" stroke="#2ee59d" stroke-width="1.5"/>
+                  <text x="40" y="317" fill="#ffffff" font-family="Space Grotesk" font-size="13" font-weight="700">SSR Share View</text>
+                  <text x="40" y="336" fill="#9aa7c7" font-family="Inter" font-size="10.5">/share/[token] direct pg read</text>
+                  <text x="40" y="352" fill="#9aa7c7" font-family="Inter" font-size="10.5">Zero Render cold-start wake</text>
+                  <text x="40" y="372" fill="#2ee59d" font-family="JetBrains Mono" font-size="9.5">idx_reports_public_share</text>
+                  <text x="40" y="392" fill="#9aa7c7" font-family="JetBrains Mono" font-size="9.5">0 LLM tokens · Public SEO</text>
+                </g>
+
+                <!-- ZONE 2 NODES -->
+                <g class="svg-node" data-node="ingress">
+                  <rect class="node-box" x="262" y="56" width="346" height="86" rx="12" fill="#131e38" stroke="#60b8ff" stroke-width="1.5"/>
+                  <text x="276" y="79" fill="#ffffff" font-family="Space Grotesk" font-size="13" font-weight="700">4-Layer Ingress Gates (Cheapest-First)</text>
+                  <text x="276" y="99" fill="#9aa7c7" font-family="JetBrains Mono" font-size="10">IP (25/m) → HS256 JWT → Quota(3/d)/BYOK → Sem(3)</text>
+                  <text x="276" y="121" fill="#60b8ff" font-family="Inter" font-size="10.5">4th concurrent SSE stream returns 503 + Retry-After: 30</text>
+                </g>
+
+                <g class="svg-node" data-node="langgraph">
+                  <rect class="node-box" x="262" y="176" width="346" height="108" rx="12" fill="#131e38" stroke="#60b8ff" stroke-width="1.5"/>
+                  <text x="276" y="199" fill="#ffffff" font-family="Space Grotesk" font-size="13" font-weight="700">LangGraph Orchestrator (v1 Live Pipeline)</text>
+                  <text x="276" y="218" fill="#9aa7c7" font-family="JetBrains Mono" font-size="9.8">intent_router → architect_v1 → anon_critic</text>
+                  <text x="276" y="235" fill="#9aa7c7" font-family="JetBrains Mono" font-size="9.8">→ research_grounding → architect_rebuttal</text>
+                  <text x="276" y="252" fill="#2ee59d" font-family="JetBrains Mono" font-size="9.8">→ HITL Gate 1 → neutral_judge → verify → Gate 2</text>
+                  <text x="276" y="271" fill="#ffb547" font-family="Inter" font-size="10">Zero-broker direct SSE · max_llm_calls=8, searches=3</text>
+                </g>
+
+                <g class="svg-node" data-node="router">
+                  <rect class="node-box" x="262" y="318" width="166" height="104" rx="12" fill="#131e38" stroke="#ffb547" stroke-width="1.5"/>
+                  <text x="274" y="341" fill="#ffffff" font-family="Space Grotesk" font-size="12.5" font-weight="700">LLMRouter + Breakers</text>
+                  <text x="274" y="360" fill="#9aa7c7" font-family="Inter" font-size="10">wait_for(18s/40s) · 1 repair</text>
+                  <text x="274" y="378" fill="#ffb547" font-family="JetBrains Mono" font-size="9.5">503: 15s · 429: 60s</text>
+                  <text x="274" y="396" fill="#ff5c7c" font-family="JetBrains Mono" font-size="9.5">401/403/404: 600s</text>
+                </g>
+
+                <g class="svg-node" data-node="verifier">
+                  <rect class="node-box" x="442" y="318" width="166" height="104" rx="12" fill="#131e38" stroke="#2ee59d" stroke-width="1.5"/>
+                  <text x="454" y="341" fill="#ffffff" font-family="Space Grotesk" font-size="12.5" font-weight="700">Deterministic Verifier</text>
+                  <text x="454" y="360" fill="#9aa7c7" font-family="Inter" font-size="10">URL allowlist · [1..N] reindex</text>
+                  <text x="454" y="378" fill="#2ee59d" font-family="JetBrains Mono" font-size="9.5">Mermaid pipe-edge quote</text>
+                  <text x="454" y="396" fill="#2ee59d" font-family="JetBrains Mono" font-size="9.5">Pastel fill → #141722</text>
+                </g>
+
+                <g class="svg-node" data-node="contextvar">
+                  <rect class="node-box" x="262" y="440" width="346" height="50" rx="12" fill="#090e1c" stroke="#9d7bff" stroke-width="1.5"/>
+                  <text x="276" y="462" fill="#c4b5fd" font-family="Space Grotesk" font-size="12" font-weight="700">ContextVar Ephemeral Credentials</text>
+                  <text x="276" y="479" fill="#9aa7c7" font-family="JetBrains Mono" font-size="9.5">BYOK &amp; GitHub PAT · NEVER serialized to Neon checkpoints</text>
+                </g>
+
+                <!-- ZONE 3 NODES -->
+                <g class="svg-node" data-node="neon">
+                  <rect class="node-box" x="660" y="56" width="232" height="100" rx="12" fill="#131e38" stroke="#2ee59d" stroke-width="1.5"/>
+                  <text x="674" y="79" fill="#ffffff" font-family="Space Grotesk" font-size="13" font-weight="700">Neon Serverless Postgres</text>
+                  <text x="674" y="98" fill="#9aa7c7" font-family="Inter" font-size="10.5">6 LLD Tables + AsyncPostgresSaver</text>
+                  <text x="674" y="116" fill="#2ee59d" font-family="JetBrains Mono" font-size="9.5">pool: min=1 max=5 · prep_thr=0</text>
+                  <text x="674" y="135" fill="#9aa7c7" font-family="JetBrains Mono" font-size="9.5">7-day tool_cache + checkpoints</text>
+                </g>
+
+                <g class="svg-node" data-node="llms">
+                  <rect class="node-box" x="660" y="176" width="232" height="114" rx="12" fill="#131e38" stroke="#ffb547" stroke-width="1.5"/>
+                  <text x="674" y="199" fill="#ffffff" font-family="Space Grotesk" font-size="13" font-weight="700">3+ Competing AI Providers</text>
+                  <text x="674" y="218" fill="#9aa7c7" font-family="JetBrains Mono" font-size="9.5">Co 1: Gemini 3.5-lite / 2.5-flash</text>
+                  <text x="674" y="235" fill="#9aa7c7" font-family="JetBrains Mono" font-size="9.5">Co 2: Groq gpt-oss-120b / llama</text>
+                  <text x="674" y="252" fill="#9aa7c7" font-family="JetBrains Mono" font-size="9.5">Co 3: OpenRouter ernie / nemotron</text>
+                  <text x="674" y="272" fill="#ffb547" font-family="JetBrains Mono" font-size="9.5">BYOK: Claude 4.5 / GPT-4o-mini</text>
+                </g>
+
+                <g class="svg-node" data-node="tools">
+                  <rect class="node-box" x="660" y="308" width="232" height="96" rx="12" fill="#131e38" stroke="#60b8ff" stroke-width="1.5"/>
+                  <text x="674" y="331" fill="#ffffff" font-family="Space Grotesk" font-size="13" font-weight="700">Grounding Tools</text>
+                  <text x="674" y="350" fill="#9aa7c7" font-family="Inter" font-size="10.5">Tavily / DDG + Jina Reader</text>
+                  <text x="674" y="368" fill="#60b8ff" font-family="JetBrains Mono" font-size="9.5">SSRF IP Guard + 10s cap</text>
+                  <text x="674" y="386" fill="#9aa7c7" font-family="JetBrains Mono" font-size="9.5">&lt;untrusted_source&gt; wrapper</text>
+                </g>
+
+                <g class="svg-node" data-node="gist">
+                  <rect class="node-box" x="660" y="422" width="232" height="68" rx="12" fill="#131e38" stroke="#2ee59d" stroke-width="1.5"/>
+                  <text x="674" y="445" fill="#ffffff" font-family="Space Grotesk" font-size="13" font-weight="700">GitHub Secret Gist (Gate 2)</text>
+                  <text x="674" y="465" fill="#2ee59d" font-family="JetBrains Mono" font-size="9.5">X-Idempotency-Key · Dry Run</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Node Inspector Panel -->
+            <div class="xl:col-span-4 bento-sub p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span id="inspZone" class="chip font-mono-code" style="background:rgba(37,88,245,0.16);color:var(--sky);">VERCEL EDGE</span>
+                  <span id="inspFile" class="text-[11px] font-mono-code" style="color:var(--text-soft)">frontend/src/app/page.tsx</span>
+                </div>
+                <h3 id="inspTitle" class="font-display font-bold text-xl">Next.js 16 Studio (/)</h3>
+                <p id="inspDesc" class="text-xs sm:text-sm leading-relaxed mt-2" style="color:var(--text-muted)"></p>
+
+                <div class="mt-4 space-y-2" id="inspBullets"></div>
+              </div>
+
+              <div>
+                <div class="text-[10px] font-mono-code uppercase mb-1.5" style="color:var(--text-soft)">Key Invariant</div>
+                <div id="inspInvariant" class="code-box text-[11px]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Neon 6-Table Schema + REST/SSE Contract Strip -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="bento-card lg:col-span-7 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-bold text-lg">Neon Postgres Schema (6 LLD Tables)</h3>
+              <span class="text-xs font-mono-code" style="color:var(--emerald)">Zero DDL Migrations for v2</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b font-mono-code text-[10px] uppercase" style="border-color:var(--border);color:var(--text-soft)">
+                    <th class="py-2 pr-3">Table</th>
+                    <th class="py-2 pr-3">Key Columns</th>
+                    <th class="py-2">Purpose / Index</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y" style="border-color:var(--border);">
+                  <tr><td class="py-2 pr-3 font-mono-code font-semibold">users</td><td class="py-2 pr-3 opacity-80">id, github_id UNIQUE, username</td><td class="py-2 opacity-80">GitHub OAuth tenant root</td></tr>
+                  <tr><td class="py-2 pr-3 font-mono-code font-semibold">runs</td><td class="py-2 pr-3 opacity-80">thread_id, goal, config_json</td><td class="py-2 opacity-80"><code class="font-mono-code">idx_runs_user_day</code> (Gate 4 quota + History)</td></tr>
+                  <tr><td class="py-2 pr-3 font-mono-code font-semibold">run_steps</td><td class="py-2 pr-3 opacity-80">node_name, provider, payload_json</td><td class="py-2 opacity-80">0-token reload recovery &amp; telemetry</td></tr>
+                  <tr><td class="py-2 pr-3 font-mono-code font-semibold">reports</td><td class="py-2 pr-3 opacity-80">share_token, is_public, mermaid_code</td><td class="py-2 opacity-80">Partial index for <code class="font-mono-code">/share/[token]</code></td></tr>
+                  <tr><td class="py-2 pr-3 font-mono-code font-semibold">tool_cache</td><td class="py-2 pr-3 opacity-80">cache_key PK, expires_at</td><td class="py-2 opacity-80">7-day TTL Tavily/Jina dedupe</td></tr>
+                  <tr><td class="py-2 pr-3 font-mono-code font-semibold">idempotency_keys</td><td class="py-2 pr-3 opacity-80">key PK, user_id, run_id</td><td class="py-2 opacity-80">Prevents duplicate Gate 2 Gists</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bento-card lg:col-span-5 p-5 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-display font-bold text-lg mb-3">REST API &amp; Typed SSE Contract</h3>
+              <div class="space-y-2 text-xs font-mono-code">
+                <div class="bento-sub px-3 py-2 flex justify-between"><span><strong style="color:var(--emerald)">POST</strong> /api/runs</span><span style="color:var(--text-soft)">Gate 4 quota → 201</span></div>
+                <div class="bento-sub px-3 py-2 flex justify-between"><span><strong style="color:var(--sky)">GET</strong> /api/runs/{id}/stream</span><span style="color:var(--text-soft)">Sem(3) SSE · 503 on 4th</span></div>
+                <div class="bento-sub px-3 py-2 flex justify-between"><span><strong style="color:var(--emerald)">POST</strong> /api/runs/{id}/steer</span><span style="color:var(--text-soft)">Resume Gate 1</span></div>
+                <div class="bento-sub px-3 py-2 flex justify-between"><span><strong style="color:var(--emerald)">POST</strong> /api/runs/{id}/approve</span><span style="color:var(--text-soft)">Gate 2 + Idempotency</span></div>
+                <div class="bento-sub px-3 py-2 flex justify-between"><span><strong style="color:var(--amber)">PATCH</strong> /api/reports/{id}/share</span><span style="color:var(--text-soft)">Toggle /share/{token}</span></div>
+              </div>
+            </div>
+            <div class="text-[11px] font-mono-code leading-relaxed p-3 rounded-xl bg-[#080c17] text-blue-200/85 border" style="border-color:var(--border)">
+              SSE: run_started → intent_classified → node_started/completed → tool_call/result → hitl_required → verification_result → artifact_ready → run_completed
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 3: 6 FOCUSED CONCEPT LABS & LLD (1 LAB AT A TIME)
+           ========================================================= -->
+      <section id="view-labs" class="view-panel space-y-5">
+        <div class="bento-card p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="chip font-mono-code" style="background:rgba(37,88,245,0.16);color:var(--sky);">INTERACTIVE PRODUCTION LABS</span>
+              <h2 class="font-display font-bold text-2xl mt-1">6 Focused Concept Labs &amp; Exact LLD</h2>
+            </div>
+            <span class="text-xs font-mono-code" style="color:var(--text-soft)">1 lab at a time · Paired with real backend code</span>
+          </div>
+
+          <!-- Lab Selector Tabs -->
+          <div class="flex flex-wrap gap-2 mb-5" id="labTabs">
+            <button class="lab-tab nav-pill active" data-lab="sem">01 · Semaphore &amp; 512MB OOM</button>
+            <button class="lab-tab nav-pill" data-lab="oauth">02 · Native OAuth &amp; BYOK</button>
+            <button class="lab-tab nav-pill" data-lab="breaker">03 · 3-Tier Circuit Breakers</button>
+            <button class="lab-tab nav-pill" data-lab="verify">04 · Verifier &amp; Mermaid Sanitizer</button>
+            <button class="lab-tab nav-pill" data-lab="hitl">05 · HITL interrupt() &amp; Neon</button>
+            <button class="lab-tab nav-pill" data-lab="ingress">06 · 4-Layer Ingress Waterfall</button>
+          </div>
+
+          <!-- Active Lab Stage + Exact LLD Code -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div id="labInteractive" class="lg:col-span-7 bento-sub p-5 space-y-4"></div>
+            <div class="lg:col-span-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span id="labCodePath" class="text-xs font-mono-code" style="color:var(--sky)">backend/app/main.py</span>
+                <button id="btnCopyLabCode" class="px-3 py-1 rounded-full text-[11px] font-semibold bento-sub cursor-pointer" style="color:var(--text);">Copy Code</button>
+              </div>
+              <pre id="labCodeBox" class="code-box flex-1 m-0"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 4: TRADE-OFFS & 10 ADRs
+           ========================================================= -->
+      <section id="view-tradeoffs" class="view-panel space-y-5">
+        <div class="bento-card p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="chip font-mono-code" style="background:rgba(46,229,157,0.14);color:var(--emerald);">ARCHITECTURAL DECISION RECORDS</span>
+              <h2 class="font-display font-bold text-2xl mt-1">All 10 ADRs &amp; Candid v1 Trade-offs</h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="adrFilters">
+              <button class="adr-filter nav-pill active" data-filter="all">All (10)</button>
+              <button class="adr-filter nav-pill" data-filter="v1">v1 Live Infra (5)</button>
+              <button class="adr-filter nav-pill" data-filter="v2">v2 Claim Court (5)</button>
+            </div>
+          </div>
+
+          <div id="adrGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+
+        <!-- Honest v1 Limits & Why v2 Was Born -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="bento-card lg:col-span-7 p-5 sm:p-6">
+            <h3 class="font-display font-bold text-lg mb-3">What Breaks First at Scale (Candid v1 Limits)</h3>
+            <div class="space-y-3 text-xs sm:text-sm" style="color:var(--text-muted)">
+              <div class="bento-sub p-3.5">
+                <strong style="color:var(--text)">1. Render Free 512MB + 15-min Idle Spin-Down:</strong> Cold starts take 30–50s on the first API hit. Mitigated for public links via Vercel direct <code class="font-mono-code">/share/[token]</code> SSR reads, and for live streams via <code class="font-mono-code">asyncio.Semaphore(3)</code>.
+              </div>
+              <div class="bento-sub p-3.5">
+                <strong style="color:var(--text)">2. Free-Tier LLM RPM/RPD Exhaustion:</strong> Under burst traffic, free quotas can exhaust across providers. Mitigated by 3-tier circuit breakers (<code class="font-mono-code">15s / 60s / 600s</code>), 7-day Neon <code class="font-mono-code">tool_cache</code>, and header-only BYOK bypass.
+              </div>
+              <div class="bento-sub p-3.5">
+                <strong style="color:var(--text)">3. In-Memory IP Limiter &amp; Single Worker:</strong> <code class="font-mono-code">OrderedDict</code> IP limiting (max 10,000 IPs) is process-local. Moving to multi-worker scale requires externalizing the rate limiter to Redis/Upstash.
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-4" style="border-color:rgba(255,181,71,0.35);">
+            <div>
+              <span class="chip font-mono-code" style="background:rgba(255,92,124,0.16);color:var(--rose);">LIVE DOGFOODING FINDING</span>
+              <h3 class="font-display font-bold text-lg mt-2">Why v1 Needed v2</h3>
+              <p class="text-xs sm:text-sm leading-relaxed mt-2" style="color:var(--text-muted)">
+                Live runs of v1 exposed a structural flaw: <code class="font-mono-code">architect_rebuttal</code> repeatedly produced <strong style="color:var(--rose)">0 PUSH</strong> (<code class="font-mono-code">4 ACC · 0 PUSH</code>, <code class="font-mono-code">3 ACC · 0 PUSH</code>). Because only one voice drafted and debates passed loose <code class="font-mono-code">list[str]</code> bullets, the Architect sycophantically conceded every critique.
+              </p>
+            </div>
+            <button data-jump="v2" class="w-full py-2.5 rounded-full text-xs font-semibold text-white cursor-pointer border-0" style="background:linear-gradient(135deg,#6d4aff,#2558f5);">
+              See How v2 Fixes This (0% → 85.7% Pushback) →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 5: v2 COMING SOON — ADVERSARIAL CLAIM COURT
+           ========================================================= -->
+      <section id="view-v2" class="view-panel space-y-5">
+        <!-- Clear Coming Soon Hero Banner -->
+        <div class="v2-banner p-6 sm:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="chip font-mono-code" style="background:rgba(255,181,71,0.22);color:#ffe29e;border:1px solid rgba(255,181,71,0.4);">COMING SOON · NEXT RELEASE (v2.0)</span>
+                <span class="chip font-mono-code" style="background:rgba(46,229,157,0.18);color:#b9ffdf;">75 / 75 BACKEND TESTS PASSING</span>
+                <span class="chip font-mono-code" style="background:rgba(96,184,255,0.18);color:#cbe7ff;">ZERO NEON DDL MIGRATIONS</span>
+              </div>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl leading-tight">
+                CouncilExec v2: Adversarial Claim Court
+              </h2>
+              <p class="text-sm text-blue-100/85 mt-3 leading-relaxed">
+                Replaces v1's polite linear pipeline with a parallel, blinded, anti-sycophancy <strong>Adversarial Claim Court</strong> where Advocate A (Company 1) and Advocate B (Company 2) fight over typed, falsifiable claims (<code class="font-mono-code bg-white/10 px-1.5 py-0.5 rounded">c1..c4</code> vs <code class="font-mono-code bg-white/10 px-1.5 py-0.5 rounded">c5..c8</code>), backed by weaponized web grounding, a bounded LangGraph rebuttal loop, human deadlock tie-breaking, and a 3rd-company Judge Ruling Table + Minority Report.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+              <button id="btnOpenPdfV2" class="px-5 py-2.5 rounded-full bg-white text-[#101c48] font-semibold text-sm hover:bg-blue-50 transition cursor-pointer border-0 shadow-lg">
+                Download 13-Page v2 PDF ↗
+              </button>
+              <a href="https://councilexec.vercel.app" target="_blank" rel="noopener noreferrer"
+                 class="px-5 py-2 rounded-full bg-white/12 hover:bg-white/20 text-white font-semibold text-xs text-center border border-white/25 no-underline">
+                Try Live v1 App Today ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- 4 Verified Benchmark KPIs from PDF Page 1 & 13 -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+            <div class="rounded-2xl p-3.5 bg-white/8 border border-white/15">
+              <div class="text-[10px] font-mono-code uppercase text-blue-200/75">v2 Pushback Rate</div>
+              <div class="font-display font-bold text-2xl mt-0.5 text-emerald-300">85.7%</div>
+              <div class="text-[11px] text-blue-200/75">vs 0.0% in v1</div>
+            </div>
+            <div class="rounded-2xl p-3.5 bg-white/8 border border-white/15">
+              <div class="text-[10px] font-mono-code uppercase text-blue-200/75">Evidence Refutation</div>
+              <div class="font-display font-bold text-2xl mt-0.5 text-sky-300">100.0%</div>
+              <div class="text-[11px] text-blue-200/75">Weaponized grounding</div>
+            </div>
+            <div class="rounded-2xl p-3.5 bg-white/8 border border-white/15">
+              <div class="text-[10px] font-mono-code uppercase text-blue-200/75">Blocker Catch Rate</div>
+              <div class="font-display font-bold text-2xl mt-0.5 text-amber-300">100.0%</div>
+              <div class="text-[11px] text-blue-200/75">Deterministic eval</div>
+            </div>
+            <div class="rounded-2xl p-3.5 bg-white/8 border border-white/15">
+              <div class="text-[10px] font-mono-code uppercase text-blue-200/75">Budget &amp; Reserve</div>
+              <div class="font-display font-bold text-2xl mt-0.5 text-violet-300">10 LLM</div>
+              <div class="text-[11px] text-blue-200/75">Judge call reserved</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unified Dual-Lane LangGraph v1 + v2 Topology SVG (Figure 2 from PDF Page 5) -->
+        <div class="bento-card p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="chip font-mono-code" style="background:rgba(157,123,255,0.18);color:var(--violet);">FIGURE 2 · DUAL-VERSION STATEGRAPH</span>
+              <h3 class="font-display font-bold text-xl mt-1">Parallel Fan-Out, Barrier Fan-In &amp; Bounded Rebuttal Loop</h3>
+            </div>
+            <span class="text-xs font-mono-code" style="color:var(--text-soft)">council_version: "v1" | "v2" · Additive coexistence</span>
+          </div>
+
+          <div class="rounded-2xl border p-3 overflow-x-auto bg-[#080c18]" style="border-color:var(--border);">
+            <svg viewBox="0 0 960 310" class="w-full min-w-[780px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="v2Arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#9d7bff"/>
+                </marker>
+                <marker id="v2ArrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffb547"/>
+                </marker>
+              </defs>
+
+              <!-- V1 Preserved Lane -->
+              <rect x="14" y="12" width="932" height="58" rx="12" fill="#0d1426" stroke="#475569" stroke-dasharray="4 4"/>
+              <text x="26" y="30" fill="#94a3b8" font-family="JetBrains Mono" font-size="9.5" font-weight="600">V1 LANE (PRESERVED · council_version="v1")</text>
+              <rect x="150" y="36" width="130" height="24" rx="6" fill="#172038" stroke="#475569"/>
+              <text x="215" y="52" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="10">architect_v1</text>
+              <rect x="310" y="36" width="130" height="24" rx="6" fill="#172038" stroke="#475569"/>
+              <text x="375" y="52" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="10">anon_critic</text>
+              <rect x="470" y="36" width="150" height="24" rx="6" fill="#172038" stroke="#475569"/>
+              <text x="545" y="52" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="10">research_grounding</text>
+              <rect x="650" y="36" width="150" height="24" rx="6" fill="#172038" stroke="#475569"/>
+              <text x="725" y="52" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="10">architect_rebuttal</text>
+              <path d="M280 48 L308 48 M440 48 L468 48 M620 48 L648 48" stroke="#64748b" stroke-width="1.5"/>
+
+              <!-- V2 Adversarial Claim Court Lane -->
+              <rect x="14" y="82" width="932" height="216" rx="14" fill="#0d152b" stroke="#7c5cff" stroke-opacity="0.6"/>
+              <text x="26" y="102" fill="#c4b5fd" font-family="JetBrains Mono" font-size="10" font-weight="600">V2 LANE (COMING SOON · ADVERSARIAL CLAIM COURT)</text>
+
+              <!-- intent_router_v2 -->
+              <rect x="26" y="150" width="112" height="58" rx="10" fill="#1e293b" stroke="#60b8ff" stroke-width="1.6"/>
+              <text x="82" y="174" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="10.5" font-weight="600">intent_router</text>
+              <text x="82" y="192" text-anchor="middle" fill="#93c5fd" font-family="Inter" font-size="9.5">splits Pos A | B</text>
+
+              <!-- Advocates Open (Parallel) -->
+              <rect x="164" y="116" width="118" height="48" rx="10" fill="#132245" stroke="#60b8ff" stroke-width="1.5"/>
+              <text x="223" y="137" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="10">advocate_a_open</text>
+              <text x="223" y="153" text-anchor="middle" fill="#60b8ff" font-family="JetBrains Mono" font-size="9">Co 1 · c1..c4</text>
+
+              <rect x="164" y="196" width="118" height="48" rx="10" fill="#231738" stroke="#c4b5fd" stroke-width="1.5"/>
+              <text x="223" y="217" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="10">advocate_b_open</text>
+              <text x="223" y="233" text-anchor="middle" fill="#c4b5fd" font-family="JetBrains Mono" font-size="9">Co 2 · c5..c8</text>
+
+              <!-- Cross Exam (Parallel Blinded) -->
+              <rect x="306" y="116" width="118" height="48" rx="10" fill="#132245" stroke="#60b8ff" stroke-width="1.5"/>
+              <text x="365" y="137" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="10">cross_exam_r1_a</text>
+              <text x="365" y="153" text-anchor="middle" fill="#60b8ff" font-family="Inter" font-size="9">A attacks c5..c8</text>
+
+              <rect x="306" y="196" width="118" height="48" rx="10" fill="#231738" stroke="#c4b5fd" stroke-width="1.5"/>
+              <text x="365" y="217" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="10">cross_exam_r1_b</text>
+              <text x="365" y="233" text-anchor="middle" fill="#c4b5fd" font-family="Inter" font-size="9">B attacks c1..c4</text>
+
+              <!-- Weaponized Grounding -->
+              <rect x="448" y="152" width="114" height="56" rx="10" fill="#102935" stroke="#2ee59d" stroke-width="1.6"/>
+              <text x="505" y="174" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9.8">weaponized_</text>
+              <text x="505" y="187" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9.8">grounding</text>
+              <text x="505" y="201" text-anchor="middle" fill="#2ee59d" font-family="Inter" font-size="8.8">Tavily/Jina ≤4 src</text>
+
+              <!-- Rebuttal Parallel -->
+              <rect x="586" y="116" width="106" height="48" rx="10" fill="#132245" stroke="#60b8ff" stroke-width="1.5"/>
+              <text x="639" y="137" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9.8">rebuttal_r2_a</text>
+              <text x="639" y="153" text-anchor="middle" fill="#93c5fd" font-family="Inter" font-size="9">rebut | concede</text>
+
+              <rect x="586" y="196" width="106" height="48" rx="10" fill="#231738" stroke="#c4b5fd" stroke-width="1.5"/>
+              <text x="639" y="217" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9.8">rebuttal_r2_b</text>
+              <text x="639" y="233" text-anchor="middle" fill="#c4b5fd" font-family="Inter" font-size="9">rebut | concede</text>
+
+              <!-- Rebuttal Eval (0 LLM) -->
+              <rect x="716" y="142" width="102" height="72" rx="10" fill="#2b210e" stroke="#ffb547" stroke-width="1.6"/>
+              <text x="767" y="164" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="10" font-weight="600">rebuttal_eval</text>
+              <text x="767" y="181" text-anchor="middle" fill="#ffb547" font-family="Inter" font-size="9">0 LLM · Python</text>
+              <text x="767" y="196" text-anchor="middle" fill="#fde68a" font-family="Inter" font-size="9">anti-sycophancy</text>
+
+              <!-- Gate 1 + Judge + Verify -->
+              <rect x="838" y="112" width="98" height="48" rx="9" fill="#172448" stroke="#60b8ff" stroke-width="1.4"/>
+              <text x="887" y="133" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9.5">neutral_judge</text>
+              <text x="887" y="148" text-anchor="middle" fill="#93c5fd" font-family="Inter" font-size="8.5">Co 3 · Ruling</text>
+
+              <rect x="838" y="172" width="98" height="44" rx="9" fill="#102b24" stroke="#2ee59d" stroke-width="1.4"/>
+              <text x="887" y="191" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9.5">verify_gate</text>
+              <text x="887" y="206" text-anchor="middle" fill="#2ee59d" font-family="Inter" font-size="8.5">URLs + Mermaid</text>
+
+              <rect x="716" y="236" width="102" height="46" rx="9" fill="#2b1428" stroke="#ff5c7c" stroke-width="1.5"/>
+              <text x="767" y="256" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9.5">hitl_steer</text>
+              <text x="767" y="271" text-anchor="middle" fill="#fda4af" font-family="Inter" font-size="8.5">Gate 1 Tie-Break</text>
+
+              <rect x="838" y="236" width="98" height="46" rx="9" fill="#2b1428" stroke="#ff5c7c" stroke-width="1.4"/>
+              <text x="887" y="256" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9.5">hitl_write</text>
+              <text x="887" y="271" text-anchor="middle" fill="#fda4af" font-family="Inter" font-size="8.5">Gate 2 Gist</text>
+
+              <!-- Connecting Arrows -->
+              <path d="M138 172 L162 142 M138 186 L162 216" stroke="#9d7bff" stroke-width="1.6" fill="none" marker-end="url(#v2Arr)"/>
+              <path d="M282 140 L304 140 M282 220 L304 220" stroke="#9d7bff" stroke-width="1.6" fill="none" marker-end="url(#v2Arr)"/>
+              <path d="M424 142 L446 172 M424 218 L446 188" stroke="#9d7bff" stroke-width="1.6" fill="none" marker-end="url(#v2Arr)"/>
+              <path d="M562 172 L584 142 M562 188 L584 218" stroke="#9d7bff" stroke-width="1.6" fill="none" marker-end="url(#v2Arr)"/>
+              <path d="M692 142 L714 168 M692 218 L714 190" stroke="#9d7bff" stroke-width="1.6" fill="none" marker-end="url(#v2Arr)"/>
+              <path d="M767 214 L767 234" stroke="#ff5c7c" stroke-width="1.6" fill="none" marker-end="url(#v2Arr)"/>
+              <path d="M818 172 L836 138 M887 160 L887 170 M887 216 L887 234" stroke="#9d7bff" stroke-width="1.5" fill="none" marker-end="url(#v2Arr)"/>
+              <!-- Bounded Rebuttal Loop -->
+              <path d="M767 142 C767 96, 639 96, 639 114" stroke="#ffb547" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#v2ArrAmber)"/>
+              <text x="703" y="103" text-anchor="middle" fill="#ffb547" font-family="JetBrains Mono" font-size="8.5">blockers &amp; round&lt;2 &amp; budget</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Interactive v2 Adversarial Claim Court Simulator -->
+        <div class="bento-card p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="chip font-mono-code" style="background:rgba(255,181,71,0.16);color:var(--amber);">INTERACTIVE v2 SIMULATOR</span>
+              <h3 class="font-display font-bold text-xl mt-1">Claim Ledger &amp; Anti-Sycophancy Gate</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnV2Prev" class="px-3 py-1.5 rounded-full text-xs font-semibold bento-sub cursor-pointer" style="color:var(--text);">← Prev Phase</button>
+              <button id="btnV2Next" class="px-4 py-1.5 rounded-full text-xs font-semibold text-white cursor-pointer border-0" style="background:linear-gradient(135deg,#6d4aff,#2558f5);">Next Phase →</button>
+              <button id="btnV2Reset" class="px-3 py-1.5 rounded-full text-xs font-semibold bento-sub cursor-pointer" style="color:var(--text-muted);">Reset</button>
+            </div>
+          </div>
+
+          <!-- Phase Stepper Pills -->
+          <div class="flex flex-wrap gap-2 mb-4" id="v2PhasePills">
+            <button class="v2-phase-btn nav-pill active" data-phase="0">1. Parallel Open (c1..c8)</button>
+            <button class="v2-phase-btn nav-pill" data-phase="1">2. Blinded Cross-Exam</button>
+            <button class="v2-phase-btn nav-pill" data-phase="2">3. Weaponized Grounding</button>
+            <button class="v2-phase-btn nav-pill" data-phase="3">4. Anti-Sycophancy Eval</button>
+            <button class="v2-phase-btn nav-pill" data-phase="4">5. Gate 1 + Judge Ruling</button>
+          </div>
+
+          <div id="v2SimStage" class="space-y-4"></div>
+        </div>
+
+        <!-- v1 -> v2 Diff Matrix + 3-Way Benchmark Comparison -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="bento-card lg:col-span-7 p-5">
+            <h3 class="font-display font-bold text-lg mb-3">Complete v1 → v2 Diff Matrix</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b font-mono-code text-[10px] uppercase" style="border-color:var(--border);color:var(--text-soft)">
+                    <th class="py-2 pr-3">Dimension</th>
+                    <th class="py-2 pr-3">v1 (Live Now)</th>
+                    <th class="py-2">v2 (Coming Soon)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y" style="border-color:var(--border);">
+                  <tr><td class="py-2 pr-3 font-semibold">Topology</td><td class="py-2 pr-3 opacity-80">Linear: architect → critic → ground → rebut</td><td class="py-2" style="color:var(--sky)">Parallel fan-out + barriers + bounded loop</td></tr>
+                  <tr><td class="py-2 pr-3 font-semibold">Debate Unit</td><td class="py-2 pr-3 opacity-80">Loose <code class="font-mono-code">list[str]</code> bullets</td><td class="py-2" style="color:var(--sky)">Typed Claim Ledger (<code class="font-mono-code">c1..c4</code> vs <code class="font-mono-code">c5..c8</code>)</td></tr>
+                  <tr><td class="py-2 pr-3 font-semibold">Anti-Sycophancy</td><td class="py-2 pr-3" style="color:var(--rose)">None (0.0% Pushback Rate)</td><td class="py-2" style="color:var(--emerald)">Hollow concede → <code class="font-mono-code">sycophancy_flagged → deadlocked</code></td></tr>
+                  <tr><td class="py-2 pr-3 font-semibold">HITL Gate 1</td><td class="py-2 pr-3 opacity-80">Generic Architect tradeoffs</td><td class="py-2" style="color:var(--sky)">Deadlock Tie-Breaker (Option 1 = A, Option 2 = B)</td></tr>
+                  <tr><td class="py-2 pr-3 font-semibold">Judge Output</td><td class="py-2 pr-3 opacity-80">Consensus spec / comparison</td><td class="py-2" style="color:var(--sky)">Winning spec + Claim Ruling Table + Minority Report</td></tr>
+                  <tr><td class="py-2 pr-3 font-semibold">Budget / DB</td><td class="py-2 pr-3 opacity-80">8 LLM / 3 search · 6 PG tables</td><td class="py-2" style="color:var(--emerald)">10 LLM (Judge reserved) / 4 search · 0 DDL migrations</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bento-card lg:col-span-5 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-lg">3-Way Benchmark Suite</h3>
+                <span class="text-[10px] font-mono-code" style="color:var(--text-soft)">6 balanced eval cases</span>
+              </div>
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b font-mono-code text-[10px] uppercase" style="border-color:var(--border);color:var(--text-soft)">
+                    <th class="py-2 pr-2">Metric</th>
+                    <th class="py-2 pr-2">1-Shot</th>
+                    <th class="py-2 pr-2">v1</th>
+                    <th class="py-2">v2</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y font-mono-code" style="border-color:var(--border);">
+                  <tr><td class="py-2 pr-2 font-sans">Verified Citations</td><td class="py-2 pr-2 opacity-70">0.0%</td><td class="py-2 pr-2">100%</td><td class="py-2 font-bold" style="color:var(--emerald)">100%</td></tr>
+                  <tr><td class="py-2 pr-2 font-sans">Valid Mermaid</td><td class="py-2 pr-2 opacity-70">0.0%</td><td class="py-2 pr-2">100%</td><td class="py-2 font-bold" style="color:var(--emerald)">100%</td></tr>
+                  <tr><td class="py-2 pr-2 font-sans">Pushback Rate</td><td class="py-2 pr-2 opacity-70">N/A</td><td class="py-2 pr-2" style="color:var(--rose)">0.0%</td><td class="py-2 font-bold" style="color:var(--emerald)">85.7%</td></tr>
+                  <tr><td class="py-2 pr-2 font-sans">Evidence Refutation</td><td class="py-2 pr-2 opacity-70">N/A</td><td class="py-2 pr-2 opacity-70">N/A</td><td class="py-2 font-bold" style="color:var(--emerald)">100%</td></tr>
+                  <tr><td class="py-2 pr-2 font-sans">Blocker Catch Rate</td><td class="py-2 pr-2 opacity-70">N/A</td><td class="py-2 pr-2 opacity-70">N/A</td><td class="py-2 font-bold" style="color:var(--emerald)">100%</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 6 Parallel Reducers Mini-Card -->
+            <div class="bento-sub p-3.5">
+              <div class="text-[10px] font-mono-code uppercase mb-1.5" style="color:var(--violet)">6 Annotated Parallel Reducers (Zero InvalidUpdateError)</div>
+              <div class="flex flex-wrap gap-1.5 font-mono-code text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-white/5">_merge_claims</span>
+                <span class="px-2 py-0.5 rounded bg-white/5">_merge_attacks</span>
+                <span class="px-2 py-0.5 rounded bg-white/5">_merge_defenses</span>
+                <span class="px-2 py-0.5 rounded bg-white/5">_merge_ledger</span>
+                <span class="px-2 py-0.5 rounded bg-white/5">_last_write_wins</span>
+                <span class="px-2 py-0.5 rounded bg-white/5">_or_bool</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Embed Video URL Modal -->
+  <div id="urlModal" class="modal-backdrop">
+    <div class="bento-card p-6 max-w-md w-full space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg">Embed Demo Video URL</h3>
+        <button id="closeUrlModal" class="text-sm cursor-pointer bg-transparent border-0" style="color:var(--text-muted)">✕</button>
+      </div>
+      <p class="text-xs" style="color:var(--text-muted)">Paste a direct <code class="font-mono-code">.mp4</code> URL or YouTube/Loom embed link.</p>
+      <input id="videoUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bento-sub outline-none" style="color:var(--text);" />
+      <div class="flex justify-end gap-2">
+        <button id="cancelUrlModal" class="px-4 py-2 rounded-full text-xs font-semibold bento-sub cursor-pointer" style="color:var(--text);">Cancel</button>
+        <button id="applyUrlModal" class="px-4 py-2 rounded-full text-xs font-semibold text-white cursor-pointer border-0" style="background:var(--cobalt);">Load Video</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Quick Reference Modal (Used in sandboxed preview when local PDF isn't hosted) -->
+  <div id="pdfModal" class="modal-backdrop">
+    <div class="bento-card p-6 max-w-xl w-full space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="chip font-mono-code" style="background:rgba(157,123,255,0.18);color:var(--violet);">13-PAGE ARCHITECTURE REFERENCE</span>
+          <h3 class="font-display font-bold text-lg mt-1">CouncilExec_v2_HLD_LLD_Architecture.pdf</h3>
+        </div>
+        <button id="closePdfModal" class="text-sm cursor-pointer bg-transparent border-0" style="color:var(--text-muted)">✕</button>
+      </div>
+      <p class="text-xs leading-relaxed" style="color:var(--text-muted)">
+        This full 13-page PDF is bundled directly inside <code class="font-mono-code">councilexec-pow-site.zip</code> so it opens and downloads natively on your deployed site. Here is its full table of contents:
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono-code">
+        <div class="bento-sub p-2.5">01 · Problem Statement &amp; v1→v2 Diff</div>
+        <div class="bento-sub p-2.5">02 · HLD &amp; Deployment Topology</div>
+        <div class="bento-sub p-2.5">03 · LangGraph v2 Claim Court Graph</div>
+        <div class="bento-sub p-2.5">04 · CouncilState &amp; 6 Reducers</div>
+        <div class="bento-sub p-2.5">05 · Pydantic v2 &amp; Claim State Machine</div>
+        <div class="bento-sub p-2.5">06 · Prompt Registry &amp; Anti-Sycophancy</div>
+        <div class="bento-sub p-2.5">07 · Neon Postgres Schema (6 Tables)</div>
+        <div class="bento-sub p-2.5">08 · Multi-Provider Router &amp; Breakers</div>
+        <div class="bento-sub p-2.5">09 · Security, Guardrails &amp; Verifiers</div>
+        <div class="bento-sub p-2.5">10 · REST API &amp; Typed SSE Contracts</div>
+        <div class="bento-sub p-2.5">11 · Frontend &amp; Native GitHub OAuth</div>
+        <div class="bento-sub p-2.5">12 · ADRs (1–10) &amp; 3-Way Benchmarks</div>
+      </div>
+      <div class="flex justify-end">
+        <button id="closePdfModalBtn" class="px-4 py-2 rounded-full text-xs font-semibold text-white cursor-pointer border-0" style="background:var(--cobalt);">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
