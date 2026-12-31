@@ -488,7 +488,7 @@
   // =========================================================
   // 5. 6 FOCUSED CONCEPT LABS & LLD
   // =========================================================
-  let semState = { active: 2, rejected: 0, guardOn: true, crashed: false };
+  let semState = { active: 2, rejected: 0, guardOn: true, crashed: false, limit: 3 };
   let breakerState = { gemini: 0, groq: 0, openrouter: 0, log: 'All 3 providers healthy (0ms overhead).' };
   let hitlState = { stage: 'paused', decision: 'External Keep-Alive Ping', dryRun: true, gistCreated: false };
 
@@ -513,6 +513,7 @@ async def stream_run(run_id: str):
             media_type="text/event-stream",
         )`,
       render(root) {
+        const limit = semState.limit || 3;
         const baseMb = 140;
         const perRunMb = 78;
         const ram = baseMb + semState.active * perRunMb;
@@ -521,11 +522,11 @@ async def stream_run(run_id: str):
         root.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="font-display font-bold text-lg">Render Free 512MB OOM vs asyncio.Semaphore(3)</h3>
+              <h3 class="font-display font-bold text-lg">Render Free 512MB OOM vs asyncio.Semaphore(${limit})</h3>
               <p class="text-xs" style="color:var(--text-muted)">Spawn concurrent SSE councils with the guard ON vs OFF to trigger Linux OOM Killer (Exit 137).</p>
             </div>
             <button id="semToggle" class="px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer border-0 text-white" style="background:${semState.guardOn ? 'var(--emerald)' : 'var(--rose)'};color:#071226;">
-              Semaphore(3): ${semState.guardOn ? 'ON' : 'OFF'}
+              Semaphore(${limit}): ${semState.guardOn ? 'ON' : 'OFF'}
             </button>
           </div>
           <div class="bento-card p-4 space-y-3">
@@ -556,7 +557,8 @@ async def stream_run(run_id: str):
         });
         root.querySelector('#semAdd').addEventListener('click', () => {
           if (semState.crashed) return;
-          if (semState.guardOn && semState.active >= 3) {
+          const cap = semState.limit || 3;
+          if (semState.guardOn && semState.active >= cap) {
             semState.rejected += 1;
           } else {
             semState.active += 1;
@@ -570,7 +572,7 @@ async def stream_run(run_id: str):
           renderLab('sem');
         });
         root.querySelector('#semReset').addEventListener('click', () => {
-          semState = { active: 2, rejected: 0, guardOn: true, crashed: false };
+          semState = { active: 2, rejected: 0, guardOn: true, crashed: false, limit: 3 };
           renderLab('sem');
         });
       }
@@ -997,4 +999,125 @@ POST /api/runs/{id}/approve  (Header: X-Idempotency-Key: uuid)`,
     renderV2Sim();
   });
   renderV2Sim();
+
+  // =========================================================
+  // 8. DETERMINISTIC PAGE CONTROLLER (EXPOSED FOR CO-PILOT)
+  // =========================================================
+  let tourTimer = null;
+  let tourActive = false;
+  let tourEndCb = null;
+
+  function highlightElement(selector) {
+    const el = document.querySelector(selector);
+    if (!el) return false;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.remove('copilot-highlight');
+    void el.offsetWidth;
+    el.classList.add('copilot-highlight');
+    setTimeout(() => el.classList.remove('copilot-highlight'), 2000);
+    return true;
+  }
+
+  function stopGuidedTour(reason) {
+    if (tourTimer) {
+      clearTimeout(tourTimer);
+      tourTimer = null;
+    }
+    if (!tourActive) return;
+    tourActive = false;
+    window.removeEventListener('wheel', onUserInterruptTour);
+    window.removeEventListener('touchmove', onUserInterruptTour);
+    if (typeof tourEndCb === 'function') {
+      const cb = tourEndCb;
+      tourEndCb = null;
+      cb(reason || 'stopped');
+    }
+  }
+
+  function onUserInterruptTour() {
+    stopGuidedTour('interrupted');
+  }
+
+  function runGuidedTour(onStep, onEnd) {
+    stopGuidedTour('restarted');
+    const steps = [
+      { viewId: 'overview', selector: '#demoSection', caption: 'Overview: 91.3s CouncilExec launch demo & architecture quiz.' },
+      { viewId: 'hld', selector: '#hldSvg', caption: 'v1 HLD Graph: Next.js 16 Studio, FastAPI + LangGraph, and Neon Postgres.' },
+      { viewId: 'labs', selector: '#labInteractive', caption: '6 Concept Labs: Semaphore OOM guard, OAuth, Circuit Breakers & HITL.' },
+      { viewId: 'tradeoffs', selector: '#adrGrid', caption: 'Trade-offs: 10 Architecture Decision Records (v1 live vs v2 upcoming).' },
+      { viewId: 'v2', selector: '#v2SimStage', caption: 'v2 Coming Soon: Adversarial Claim Court with anti-sycophancy gate.' }
+    ];
+    tourActive = true;
+    tourEndCb = onEnd || null;
+    window.addEventListener('wheel', onUserInterruptTour, { passive: true, once: true });
+    window.addEventListener('touchmove', onUserInterruptTour, { passive: true, once: true });
+
+    let idx = 0;
+    function nextStep() {
+      if (!tourActive) return;
+      if (idx >= steps.length) {
+        stopGuidedTour('completed');
+        return;
+      }
+      const step = steps[idx++];
+      switchView(step.viewId);
+      highlightElement(step.selector);
+      if (typeof onStep === 'function') onStep(step, idx, steps.length);
+      tourTimer = setTimeout(nextStep, 3200);
+    }
+    nextStep();
+  }
+
+  function configureSemaphore(opts = {}) {
+    switchView('labs');
+    renderLab('sem');
+    if (opts.reset) {
+      semState = { active: 2, rejected: 0, guardOn: true, crashed: false, limit: 3 };
+    }
+    if (typeof opts.limit === 'number' && Number.isFinite(opts.limit)) {
+      semState.limit = Math.max(1, Math.min(10, Math.round(opts.limit)));
+    }
+    if (typeof opts.guardOn === 'boolean') {
+      semState.guardOn = opts.guardOn;
+      semState.crashed = false;
+    }
+    renderLab('sem');
+    highlightElement('#labInteractive');
+
+    const runs = typeof opts.addRuns === 'number' ? Math.max(0, Math.min(8, Math.round(opts.addRuns))) : 0;
+    if (runs === 0) return Promise.resolve({ ...semState });
+
+    return new Promise((resolve) => {
+      let remaining = runs;
+      function stepAdd() {
+        if (remaining <= 0) {
+          resolve({ ...semState });
+          return;
+        }
+        remaining -= 1;
+        const btn = document.getElementById('semAdd');
+        if (btn) btn.click();
+        if (remaining > 0) {
+          setTimeout(stepAdd, 400);
+        } else {
+          resolve({ ...semState });
+        }
+      }
+      setTimeout(stepAdd, 400);
+    });
+  }
+
+  window.powController = {
+    switchView,
+    openLab: (labKey) => {
+      switchView('labs');
+      renderLab(labKey);
+      highlightElement('#labInteractive');
+    },
+    configureSemaphore,
+    highlightElement,
+    runGuidedTour,
+    stopGuidedTour,
+    isTourActive: () => tourActive
+  };
 })();
