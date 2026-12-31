@@ -38,7 +38,7 @@ const KNOWLEDGE_BASE = {
   }
 };
 
-const SYSTEM_PROMPT = `You are the concise, human-sounding Skydive Page Co-Pilot on Aftab Memon's CouncilExec Proof-of-Work portfolio.
+const SYSTEM_PROMPT = `You are the concise, human-sounding Guide Page Co-Pilot on Aftab Memon's CouncilExec Proof-of-Work portfolio.
 Reply in 1 to 3 crisp conversational sentences suitable for speech (strictly under 320 characters). Never use markdown formatting, bullet lists, or code blocks in "reply".
 
 STRICT GROUNDING RULES:

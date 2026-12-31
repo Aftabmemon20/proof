@@ -139,7 +139,7 @@
     <div id="copilotPanel" class="copilot-panel" role="dialog" aria-label="Page Co-Pilot" hidden>
       <div class="copilot-header">
         <div>
-          <div class="copilot-title">Skydive Co-Pilot</div>
+          <div class="copilot-title">Guide Co-Pilot</div>
           <div class="copilot-sub">Voice tour, live lab control &amp; Q&amp;A</div>
         </div>
         <div class="copilot-header-actions">
@@ -154,7 +154,7 @@
 
       <div id="copilotLog" class="copilot-log" aria-live="polite">
         <div class="copilot-msg copilot-msg-bot">
-          Hi! I'm Aftab's Skydive Co-Pilot. Click a chip below or ask about CouncilExec's architecture and labs.
+          Hi! I'm Aftab's Guide Co-Pilot. Click a chip below or ask about CouncilExec's architecture and labs.
         </div>
       </div>
 
@@ -427,16 +427,24 @@
     }, delayMs);
   }
 
-  function flyCursorTo(targetOrSelector, captionText, opts = {}) {
+  async function flyCursorTo(targetOrSelector, captionText, opts = {}) {
     const el = typeof targetOrSelector === "string"
       ? document.querySelector(targetOrSelector)
       : targetOrSelector;
-    if (!el) return Promise.resolve();
+    if (!el) return false;
 
     if (hideCursorTimer) clearTimeout(hideCursorTimer);
     cancelFlight();
 
-    const rect = el.getBoundingClientRect();
+    let rect = el.getBoundingClientRect();
+    if (rect.top < 12 || rect.bottom > window.innerHeight - 12) {
+      isProgrammatic = true;
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      await waitMs(220);
+      isProgrammatic = false;
+      rect = el.getBoundingClientRect();
+    }
+
     const targetX = Math.min(window.innerWidth - 24, Math.max(16, rect.left + rect.width * 0.5));
     const targetY = Math.min(window.innerHeight - 24, Math.max(16, rect.top + rect.height * 0.5));
 
@@ -584,6 +592,12 @@
 
       isProgrammatic = true;
       ctrl.switchView(step.viewId);
+      isProgrammatic = false;
+
+      await waitMs(320);
+      if (tourCancelled) return;
+
+      isProgrammatic = true;
       ctrl.highlightElement(step.highlightSelector);
       isProgrammatic = false;
 

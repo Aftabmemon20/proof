@@ -1010,7 +1010,11 @@ POST /api/runs/{id}/approve  (Header: X-Idempotency-Key: uuid)`,
   function highlightElement(selector) {
     const el = document.querySelector(selector);
     if (!el) return false;
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const rect = el.getBoundingClientRect();
+    const inView = rect.top >= 0 && rect.bottom <= window.innerHeight;
+    if (!inView) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
     el.classList.remove('copilot-highlight');
     void el.offsetWidth;
     el.classList.add('copilot-highlight');
@@ -1108,7 +1112,10 @@ POST /api/runs/{id}/approve  (Header: X-Idempotency-Key: uuid)`,
   }
 
   window.powController = {
-    switchView,
+    switchView: (viewId) => {
+      switchView(viewId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
     openLab: (labKey) => {
       switchView('labs');
       renderLab(labKey);
